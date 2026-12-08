@@ -161,8 +161,9 @@ Measured from `npm run build` (`vite build`) in `frontend/`:
 
 | Build Configuration | Main JS Bundle (`index-*.js`) | Lazy Chunk (`AgentPanel-*.js`) |
 | :--- | :--- | :--- |
-| Before lazy loading (eager import) | `283.26 kB` (`gzip: 88.74 kB`) | None (bundled in main chunk) |
-| After `React.lazy` + `Suspense` | `279.99 kB` (`gzip: 88.25 kB`) | `4.68 kB` (`gzip: 1.67 kB`) |
+| Before lazy loading (eager baseline) | `283.26 kB` (`gzip: 88.74 kB`) | None (bundled in main chunk) |
+| After `React.lazy` + `Suspense` (initial UI) | `279.99 kB` (`gzip: 88.25 kB`) | `4.68 kB` (`gzip: 1.67 kB`) |
+| After `React.lazy` + `Suspense` (with Leaflet + Lucide UI) | `467.85 kB` (`gzip: 144.83 kB`) | `7.25 kB` (`gzip: 2.43 kB`) |
 
 ---
 

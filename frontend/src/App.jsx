@@ -6,6 +6,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
 import BookParcelPage from './pages/BookParcelPage';
 import MyParcelsPage from './pages/MyParcelsPage';
+import TrackParcelPage from './pages/TrackParcelPage';
 
 const AgentPanel = lazy(() => import('./pages/AgentPanel'));
 
@@ -35,6 +36,14 @@ function App() {
                 }
               />
               <Route
+                path="/track/:trackingId"
+                element={
+                  <ProtectedRoute>
+                    <TrackParcelPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
                 path="/agent"
                 element={
                   <ProtectedRoute requiredRole="agent">
@@ -49,6 +58,12 @@ function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
+          <footer className="app-footer">
+            <div className="app-footer-inner">
+              <span>SwiftParcel · Regional Courier Booking &amp; Live Tracking</span>
+              <span>Standard &amp; Express Logistics Network</span>
+            </div>
+          </footer>
         </div>
       </BrowserRouter>
     </AuthProvider>

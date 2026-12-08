@@ -87,6 +87,37 @@ exports.getMyParcels = async (req, res, next) => {
   }
 };
 
+exports.trackParcelPublic = async (req, res, next) => {
+  try {
+    const trackingId = String(req.params.trackingId || '').trim();
+    if (!trackingId) {
+      return res.status(400).json({
+        success: false,
+        message: 'Tracking ID is required.',
+      });
+    }
+
+    const parcel = await Parcel.findOne({ trackingId })
+      .select('trackingId status destinationCity serviceType weightKg originHubId createdAt updatedAt')
+      .populate('originHubId', 'name city')
+      .lean();
+
+    if (!parcel) {
+      return res.status(404).json({
+        success: false,
+        message: `No shipment found for tracking ID "${trackingId}".`,
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      parcel,
+    });
+  } catch (err) {
+    return next(err);
+  }
+};
+
 exports.getAllParcels = async (req, res, next) => {
   try {
     const parcels = await Parcel.find()
